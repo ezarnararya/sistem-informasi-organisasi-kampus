@@ -14,4 +14,5 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->alias(['admin' => AdminOnly::class]);
+        $middleware->trustProxies(at: '*');
     })->withExceptions()->create();
